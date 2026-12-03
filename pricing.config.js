@@ -201,6 +201,14 @@
           { key: 'ur50', sku: 'T3KCOREUR50', name: '50 Concurrent Users', price: 53200 },
         ]
       },
+      elasticsearch: {
+        sku: 'ES001',
+        name: 'Elasticsearch eDiscovery Add-On',
+        description: 'This add-on is for big data use cases. It enables a Nuix Workstation license to create Elasticsearch-based cases. Quantity should match the number of workers on the license and is priced at 30% of the price of the Workstation workers.',
+        pricing_model: 'per_worker',
+        // Per-worker list price per currency (pricebook); the tool prices in USD and converts via listPriceUSD()
+        prices: { USD: 7010, AUD: 10010, CAD: 9300, EUR: 6190, GBP: 5530 },
+      },
       veritone: {
         name: 'Veritone',
         description: 'AI-powered transcription and translation for multimedia evidence and cross-border investigations.',
