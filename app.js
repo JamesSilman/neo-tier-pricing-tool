@@ -28,8 +28,8 @@ const state = {
     q1_dynamics:   { connectors: {} },
     t3k:           { selected: false, instances: 1, pricing_mode: 'tb', tb_tier: 'tb10', user_tier: 'ur10', workers: 10 },
     veritone:      { selected: false, instances: 1, transcription_tier: 'sml', first_langs: 1, additional_langs: 0 },
-    // ES001 — workers: null means auto (Foundation tier workers + burst workers); a number is a manual override
-    elasticsearch: { selected: false, workers: null },
+    // ES001 — quantity is derived from the Foundation choice (never entered); see elasticsearchLine()
+    elasticsearch: { selected: false },
   },
   // Visualisation Bundle (Knowledge Graph) — a fixed Small/Medium/Large bundle of users +
   // memory, chosen directly or via the needUsers/needGb recommender. Booster tier/qty are
@@ -1054,18 +1054,30 @@ function listPriceUSD(pricesByCurrency) {
   return local != null ? local / cur.rate : pricesByCurrency.USD;
 }
 
-// Elasticsearch eDiscovery Add-On (ES001): one unit per worker on the Workstation licence.
-// Auto quantity = Foundation tier workers + burst (booster) workers; the rep can override it.
+// Elasticsearch eDiscovery Add-On (ES001). Quantity is never entered — it follows the
+// Foundation choice:
+//   Worker model:      one unit per worker = Foundation tier workers + burst (booster) workers,
+//                      at the pricebook per-worker price.
+//   Consumption model: one line priced at 30% of the Foundation's TB cost (tier price, which
+//                      buys the included TB, plus any additional-TB boosters).
 function foundationWorkerCount() {
   const t = state.foundation.selectedTier && state.pricingModel !== 'consumption'
     ? cfg().foundation_tiers[state.foundation.selectedTier] : null;
   return t ? (t.workers || 0) + (state.foundation.boosters.workers || 0) : 0;
 }
-function elasticsearchWorkers() {
-  const w = state.enhancedCap.elasticsearch?.workers;
-  return w != null ? w : foundationWorkerCount();
+function elasticsearchLine() {
+  const es   = cfg().enhanced_capabilities.third_party.elasticsearch;
+  const tier = state.foundation.selectedTier;
+  if (!tier) return null;
+  if (state.pricingModel === 'consumption') {
+    const t = cfg().consumption_tiers[tier];
+    const tbCost = t.price + (state.foundation.boosters.volume || 0) * t.tb_booster_rate;
+    return { qty: 1, unit: 'Per year', unitBaseUSD: tbCost * es.consumption_premium, mode: 'consumption',
+             name: es.name + ' (30% of consumption TB cost)' };
+  }
+  const qty = foundationWorkerCount();
+  return qty > 0 ? { qty, unit: 'Per worker/yr', unitBaseUSD: listPriceUSD(es.prices), mode: 'worker', name: es.name } : null;
 }
-function elasticsearchUnitUSD() { return listPriceUSD(cfg().enhanced_capabilities.third_party.elasticsearch.prices); }
 
 function discoverAdvantageSkuRows() {
   const adv = state.advantageServices || {};
@@ -1226,7 +1238,7 @@ function calcPrices() {
       if (urT) ecBase += urT.price;
     }
   }
-  if (ec.elasticsearch?.selected) ecBase += elasticsearchUnitUSD() * elasticsearchWorkers();
+  if (ec.elasticsearch?.selected) { const esl = elasticsearchLine(); if (esl) ecBase += esl.unitBaseUSD * esl.qty; }
   if (ec.veritone?.selected) {
     ecBase += tp.veritone.price_per_instance * (ec.veritone.instances || 1);
     const vtT = tp.veritone.transcription_tiers.find(t => t.key === (ec.veritone.transcription_tier || 'sml'));
@@ -3445,13 +3457,16 @@ function renderStep5() {
       }
     } else if (mod.pricing_model === 'per_worker') {
       sel = ec[key]?.selected;
-      priceHtml = `${fmtExact(elasticsearchUnitUSD())}/worker/yr · ${mod.sku}`;
+      const esl = elasticsearchLine();
+      const consumption = state.pricingModel === 'consumption';
+      priceHtml = consumption
+        ? `30% of Foundation TB cost${esl ? ' · ' + fmtExact(esl.unitBaseUSD) + '/yr' : ''} · ${mod.sku}`
+        : `${fmtExact(listPriceUSD(mod.prices))}/worker/yr · ${mod.sku}`;
       if (sel) {
-        const auto = foundationWorkerCount();
-        inputsHtml = `<div class="ec-inputs">
-          <div class="form-group"><label>Workers</label><input type="number" class="ec-qty" data-mod="${key}" data-field="workers" min="0" value="${elasticsearchWorkers()}"></div>
-          <div style="font-size:11px;color:#6b7280;margin-top:4px">${auto > 0 ? `Defaults to Foundation tier + burst workers (${auto}). ` : ''}Quantity must match the number of workers on the Workstation licence.</div>
-        </div>`;
+        inputsHtml = `<div class="ec-inputs"><div style="font-size:12px;color:#374151">${
+          !esl ? 'Choose a Foundation tier to size this add-on.'
+          : consumption ? 'Priced at 30% of the Foundation TB cost (tier + additional TB).'
+          : `Quantity: <strong>${esl.qty} workers</strong> — Foundation tier + burst workers.`}</div></div>`;
       }
     } else if (mod.pricing_model === 'q1_connectors') {
       const anySelected = Object.values(ec[key]?.connectors || {}).some(v => v);
@@ -3816,7 +3831,7 @@ function renderStep7() {
       if (urT3) skuRows.push({ section: 'enhanced', sku: urT3.sku, name: `T3K – CORE Image Analysis (${urT3.name})`, qty: 1, unit: 'Per unit/yr', layer: 'enhanced', unitBaseUSD: urT3.price });
     }
   }
-  if (ec3.elasticsearch?.selected && elasticsearchWorkers() > 0) skuRows.push({ section: 'enhanced', sku: 'ES001', name: 'Elasticsearch eDiscovery Add-On', qty: elasticsearchWorkers(), unit: 'Per worker/yr', layer: 'enhanced', unitBaseUSD: elasticsearchUnitUSD() });
+  { const esl = ec3.elasticsearch?.selected && elasticsearchLine(); if (esl) skuRows.push({ section: 'enhanced', sku: 'ES001', name: esl.name, qty: esl.qty, unit: esl.unit, layer: 'enhanced', unitBaseUSD: esl.unitBaseUSD }); }
   if (ec3.veritone?.selected) {
     const vtP3 = tp3.veritone;
     if ((ec3.veritone.instances || 0) > 0) skuRows.push({ section: 'enhanced', sku: 'VERTSCPCON2', name: 'Veritone – Nuix Connector', qty: ec3.veritone.instances, unit: 'Per instance/yr', layer: 'enhanced', unitBaseUSD: vtP3.price_per_instance });
@@ -4324,7 +4339,7 @@ function buildSkuRows() {
       if (urT) rows.push({ sku: urT.sku, name: `T3K – CORE Image Analysis (${urT.name})`, qty: 1, unit: 'Per unit/yr', notes: '', layer: 'enhanced', unitBaseUSD: urT.price, key: 'enh_t3k_users', category: 'thirdParty' });
     }
   }
-  if (ec.elasticsearch?.selected && elasticsearchWorkers() > 0) rows.push({ sku: 'ES001', name: 'Elasticsearch eDiscovery Add-On', qty: elasticsearchWorkers(), unit: 'Per worker/yr', notes: '', layer: 'enhanced', unitBaseUSD: elasticsearchUnitUSD(), key: 'enh_elasticsearch', category: 'thirdParty' });
+  { const esl = ec.elasticsearch?.selected && elasticsearchLine(); if (esl) rows.push({ sku: 'ES001', name: esl.name, qty: esl.qty, unit: esl.unit, notes: '', layer: 'enhanced', unitBaseUSD: esl.unitBaseUSD, key: 'enh_elasticsearch', category: 'thirdParty' }); }
   if (ec.veritone?.selected) {
     const vtP = tp.veritone;
     if ((ec.veritone.instances || 0) > 0) rows.push({ sku: 'VERTSCPCON2', name: 'Veritone – Nuix Connector', qty: ec.veritone.instances, unit: 'Per instance/yr', notes: '', layer: 'enhanced', unitBaseUSD: vtP.price_per_instance, key: 'enh_veritone_connector', category: 'thirdParty' });
@@ -5756,7 +5771,7 @@ function generateFullQuote() {
       : (tp3.user_tiers.find(t=>t.key===(ec.t3k.user_tier||'ur10'))?.name || '');
     ecSelected.push(`T3K (${ec.t3k.instances} connector${ec.t3k.instances>1?'s':''}, ${tDetail})`);
   }
-  if (ec.elasticsearch?.selected) ecSelected.push(`Elasticsearch eDiscovery Add-On (${elasticsearchWorkers()} workers)`);
+  if (ec.elasticsearch?.selected) { const esl = elasticsearchLine(); ecSelected.push(esl && esl.mode === 'worker' ? `Elasticsearch eDiscovery Add-On (${esl.qty} workers)` : 'Elasticsearch eDiscovery Add-On'); }
   if (ec.veritone?.selected) {
     const vtTier = C.enhanced_capabilities.third_party.veritone.transcription_tiers.find(t=>t.key===(ec.veritone.transcription_tier||'sml'));
     const langs = (ec.veritone.first_langs||0) + (ec.veritone.additional_langs||0);
@@ -6739,7 +6754,7 @@ function generateBudgetQuote(variant) {
       if (urT) rows.push({ sku: urT.sku, name: `T3K – CORE Image Analysis (${urT.name})`, qty: 1, unit: 'Per unit/yr', layer: 'enhanced', unitBaseUSD: urT.price });
     }
   }
-  if (ec.elasticsearch?.selected && elasticsearchWorkers() > 0) rows.push({ sku: 'ES001', name: 'Elasticsearch eDiscovery Add-On', qty: elasticsearchWorkers(), unit: 'Per worker/yr', layer: 'enhanced', unitBaseUSD: elasticsearchUnitUSD() });
+  { const esl = ec.elasticsearch?.selected && elasticsearchLine(); if (esl) rows.push({ sku: 'ES001', name: esl.name, qty: esl.qty, unit: esl.unit, layer: 'enhanced', unitBaseUSD: esl.unitBaseUSD }); }
   if (ec.veritone?.selected) {
     const vtP = tp.veritone;
     if ((ec.veritone.instances || 0) > 0) rows.push({ sku: 'VERTSCPCON2', name: 'Veritone – Nuix Connector', qty: ec.veritone.instances, unit: 'Per instance/yr', layer: 'enhanced', unitBaseUSD: vtP.price_per_instance });
@@ -8013,7 +8028,7 @@ function showSKUListPage() {
     ['Layer 3 – Third Party','Q1CF30T4WJ','Q1 – Confluence','Per year','$16,660',''],
     ['Layer 3 – Third Party','T3KCON001','T3K – Nuix Connector','Per instance/yr','$22,000',''],
     ['Layer 3 – Third Party','T3KCORE001','T3K – CORE (per worker)','Per worker/yr','$4,000','For component / worker-based deals'],
-    ['Layer 3 – Third Party','ES001','Elasticsearch eDiscovery Add-On','Per worker/yr','$7,010','Quantity = workers on the Workstation licence (30% of Workstation worker price). AUD 10,010 · CAD 9,300 · EUR 6,190 · GBP 5,530'],
+    ['Layer 3 – Third Party','ES001','Elasticsearch eDiscovery Add-On','Per worker/yr','$7,010','Qty = Foundation tier + burst workers (not editable); consumption quotes: 30% of Foundation TB cost. AUD 10,010 · CAD 9,300 · EUR 6,190 · GBP 5,530'],
     ['Layer 3 – Third Party','T3KCORETB10','T3K – CORE 10TB','Per unit/yr','$32,000',''],
     ['Layer 3 – Third Party','T3KCORETB30','T3K – CORE 30TB','Per unit/yr','$68,000',''],
     ['Layer 3 – Third Party','T3KCORETB50','T3K – CORE 50TB','Per unit/yr','$90,000',''],

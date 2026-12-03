@@ -208,6 +208,8 @@
         pricing_model: 'per_worker',
         // Per-worker list price per currency (pricebook); the tool prices in USD and converts via listPriceUSD()
         prices: { USD: 7010, AUD: 10010, CAD: 9300, EUR: 6190, GBP: 5530 },
+        // Consumption model has no workers: priced at this fraction of the Foundation's TB cost
+        consumption_premium: 0.30,
       },
       veritone: {
         name: 'Veritone',

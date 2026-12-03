@@ -116,7 +116,7 @@ Layer 3 – Third Party,Q1CF24C7JR,Q1 – Jira,Third Party Add Ons,Per year,"$16
 Layer 3 – Third Party,Q1CF30T4WJ,Q1 – Confluence,Third Party Add Ons,Per year,"$16,660",,Y
 Layer 3 – Third Party,T3KCON001,T3K – Nuix Connector,Third Party Add Ons,Per instance/yr,"$22,000",,Y
 Layer 3 – Third Party,T3KCORE001,T3K – CORE (per worker),Third Party Add Ons,Per worker/yr,"$4,000",,Y
-Layer 3 – Third Party,ES001,Elasticsearch eDiscovery Add-On,Third Party Add Ons,Per worker/yr,"$7,010","Qty = workers on Workstation licence; 30% of Workstation worker price. AUD 10,010 / CAD 9,300 / EUR 6,190 / GBP 5,530",Y
+Layer 3 – Third Party,ES001,Elasticsearch eDiscovery Add-On,Third Party Add Ons,Per worker/yr,"$7,010","Qty = Foundation tier + burst workers; consumption quotes: 30% of Foundation TB cost. AUD 10,010 / CAD 9,300 / EUR 6,190 / GBP 5,530",Y
 Layer 3 – Third Party,T3KCORETB10,T3K – CORE 10TB,Third Party Add Ons,Per unit/yr,"$32,000",,Y
 Layer 3 – Third Party,T3KCORETB30,T3K – CORE 30TB,Third Party Add Ons,Per unit/yr,"$68,000",,Y
 Layer 3 – Third Party,T3KCORETB50,T3K – CORE 50TB,Third Party Add Ons,Per unit/yr,"$90,000",,Y
