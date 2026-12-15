@@ -3331,6 +3331,7 @@ function renderNonProd() {
   const skus = cfg().non_prod.skus.filter(s => !isDiscoverSuite() || s.family !== 'Nuix Neo');
   const qty  = state.nonProd.qty;
   const families = [...new Set(skus.map(s => s.family))];
+  families.sort((x, y) => (y === 'Nuix Neo') - (x === 'Nuix Neo'));  // Nuix Neo first, others keep their order
 
   const familyHtml = families.map(fam => {
     const cards = skus.filter(s => s.family === fam).map(s => {
