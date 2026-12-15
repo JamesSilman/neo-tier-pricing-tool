@@ -645,7 +645,7 @@ function isGov() { return ['Gov Agency', 'Gov Law Enforcement'].includes(state.c
 function upgradeToTier(tier) {
   state.foundation.selectedTier = tier;
   // Switching to a lower tier can drop the included Advantage level (e.g. Rapid→Light
-  // moves Silver→Bronze). If a selected SKU mandates a floor (Agentic: AI - Advanced →
+  // moves Silver→Bronze). If a selected SKU mandates a floor (Agentic AI - Advanced →
   // Silver), re-add the upgrade booster so the requirement can't be lost via a tier change.
   enforceSupportFloor();
   if (state.pricingModel === 'consumption') {
@@ -876,7 +876,7 @@ function applyKgEnrichDependency(turningOn) {
 }
 
 // ─── Advantage support floor ─────────────────────────────────────────────────
-// Some SKUs mandate a minimum Advantage level (e.g. Agentic: AI - Advanced requires
+// Some SKUs mandate a minimum Advantage level (e.g. Agentic AI - Advanced requires
 // Advantage Silver). These helpers are the single source of truth for that floor so it
 // can be enforced everywhere support can change: the support selector, tier switches,
 // and the AI Suite dependency logic below.
@@ -917,7 +917,7 @@ function enforceSupportFloor() {
   return true;
 }
 
-// Agentic: AI - Advanced requires Semantic Search (which brings the bundled Solutions
+// Agentic AI - Advanced requires Semantic Search (which brings the bundled Solutions
 // Library along) and Advantage Silver support. Auto-add/upgrade both when it's turned on,
 // and reverse those auto-changes when it's turned off — unless the user had made the same
 // choice themselves. "Requires Semantic Search" is satisfied by the AI Bundle too, since
@@ -2738,7 +2738,7 @@ function renderTierRecommendation() {
     { key: 'gold',   name: 'Advantage Gold',   price: getSupportIncrementalCost('gold',   t.support) }
   ].filter(o => supportOrder[o.name] > baseLevel);
 
-  // A selected SKU may mandate a minimum Advantage level (Agentic: AI - Advanced → Silver).
+  // A selected SKU may mandate a minimum Advantage level (Agentic AI - Advanced → Silver).
   // Lock any option that would drop effective support below that floor.
   const supFloor   = getRequiredSupportLevel();
   const noneLocked = !!supFloor && supportOrder[t.support] < supportOrder[supFloor];
@@ -2747,7 +2747,7 @@ function renderTierRecommendation() {
     <div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.15)">
       <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;opacity:0.65;margin-bottom:10px">Support upgrade <span style="font-weight:400;opacity:0.7">(optional)</span></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <div class="support-opt ${!bst.support ? 'active' : ''}" ${noneLocked ? `data-support-locked="1" title="${supFloor} is required by Agentic: AI - Advanced and can't be reduced."` : 'data-support="none"'} style="cursor:${noneLocked ? 'not-allowed' : 'pointer'};opacity:${noneLocked ? '0.4' : '1'};padding:8px 14px;border-radius:8px;border:1.5px solid rgba(255,255,255,${!bst.support ? '0.5' : '0.2'});background:rgba(255,255,255,${!bst.support ? '0.15' : '0.05'});font-size:12px;font-weight:600;color:#fff">
+        <div class="support-opt ${!bst.support ? 'active' : ''}" ${noneLocked ? `data-support-locked="1" title="${supFloor} is required by Agentic AI - Advanced and can't be reduced."` : 'data-support="none"'} style="cursor:${noneLocked ? 'not-allowed' : 'pointer'};opacity:${noneLocked ? '0.4' : '1'};padding:8px 14px;border-radius:8px;border:1.5px solid rgba(255,255,255,${!bst.support ? '0.5' : '0.2'});background:rgba(255,255,255,${!bst.support ? '0.15' : '0.05'});font-size:12px;font-weight:600;color:#fff">
           ${noneLocked ? '🔒 ' : ''}Keep included<br><span style="font-weight:400;opacity:0.65">${t.support}</span>
         </div>
         ${supportOpts.map(o => { const oLocked = !!supFloor && supportOrder[o.name] < supportOrder[supFloor]; return `
@@ -2755,7 +2755,7 @@ function renderTierRecommendation() {
           ${o.name}<br><span style="font-weight:400;opacity:0.65">+${fmt(o.price * discFactor)} / yr</span>
         </div>`; }).join('')}
       </div>
-      ${supFloor ? `<div style="margin-top:10px;font-size:11px;font-weight:600;color:#fde68a">🔒 ${supFloor} required by Agentic: AI - Advanced</div>` : ''}
+      ${supFloor ? `<div style="margin-top:10px;font-size:11px;font-weight:600;color:#fde68a">🔒 ${supFloor} required by Agentic AI - Advanced</div>` : ''}
     </div>` : '';
 
   const trainingHtml = `
@@ -2766,7 +2766,7 @@ function renderTierRecommendation() {
         <span style="opacity:0.65;font-size:13px">packs (${bst.trainingHours * 24} credits)</span>
         ${bst.trainingHours > 0 ? `<span style="opacity:0.65;font-size:13px">= ${fmt(bst.trainingHours * b.training_hour * discFactor)}</span>` : ''}
       </div>
-      ${byoAIPacks > 0 ? `<div style="margin-top:8px;font-size:12px;font-weight:600;color:#fef08a">+ ${byoAIPacks} packs (${byoAIPacks * 24} hrs) auto-included for BYO AI implementation = ${fmt(byoAIPacks * b.training_hour * discFactor)}</div>` : ''}
+      ${byoAIPacks > 0 ? `<div style="margin-top:8px;font-size:12px;font-weight:600;color:#fef08a">+ ${byoAIPacks} packs (${byoAIPacks * 24} hrs) auto-included for BYOAI implementation = ${fmt(byoAIPacks * b.training_hour * discFactor)}</div>` : ''}
       <div style="opacity:0.5;font-size:11px;margin-top:4px">Includes ${t.training_hours} credits in base tier</div>
     </div>`;
 
@@ -2934,7 +2934,7 @@ function renderStepAdvantage() {
     { key: 'gold',   name: 'Advantage Gold',   price: getSupportIncrementalCost('gold',   baseSupport) }
   ].filter(o => supportOrder[o.name] > baseLevel);
 
-  // A selected SKU may mandate a minimum Advantage level (Agentic: AI - Advanced → Silver).
+  // A selected SKU may mandate a minimum Advantage level (Agentic AI - Advanced → Silver).
   // Lock any option that would drop effective support below that floor.
   const supFloor   = getRequiredSupportLevel();
   const noneLocked = !!supFloor && supportOrder[baseSupport] < supportOrder[supFloor];
@@ -2971,7 +2971,7 @@ function renderStepAdvantage() {
           <span style="font-size:13px;color:#6b7280">packs (${bst.trainingHours * 24} credits)</span>
           ${bst.trainingHours > 0 ? `<span style="font-size:13px;font-weight:600;color:#059669">= ${fmt(bst.trainingHours * trainingRate * discFactor)}/yr</span>` : ''}
         </div>
-        ${byoAIPacks > 0 ? `<div style="margin-top:8px;font-size:12px;font-weight:600;color:#d97706;background:#fef3c7;border-radius:6px;padding:6px 10px">+ ${byoAIPacks} packs auto-included for BYO AI implementation (${byoAIPacks * 24} hrs = ${fmt(byoAIPacks * trainingRate * discFactor)})</div>` : ''}
+        ${byoAIPacks > 0 ? `<div style="margin-top:8px;font-size:12px;font-weight:600;color:#d97706;background:#fef3c7;border-radius:6px;padding:6px 10px">+ ${byoAIPacks} packs auto-included for BYOAI implementation (${byoAIPacks * 24} hrs = ${fmt(byoAIPacks * trainingRate * discFactor)})</div>` : ''}
       </div>` : '';
 
   const combinedSupportCard = `
@@ -2979,7 +2979,7 @@ function renderStepAdvantage() {
       ${supportOpts.length ? `
         <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#6b7280;margin-bottom:14px">Support Upgrade <span style="font-weight:400">(optional)</span></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <div class="support-opt ${!bst.support ? 'adv-opt-active' : 'adv-opt'}" ${noneLocked ? `data-support-locked="1" title="${supFloor} is required by Agentic: AI - Advanced and can't be reduced."` : 'data-support="none"'} style="cursor:${noneLocked ? 'not-allowed' : 'pointer'};opacity:${noneLocked ? '0.45' : '1'};padding:10px 16px;border-radius:10px;border:1.5px solid ${!bst.support ? '#003080' : '#e5e7eb'};background:${!bst.support ? '#eff6ff' : '#f9fafb'};font-size:13px;font-weight:600;color:${!bst.support ? '#003080' : '#374151'}">
+          <div class="support-opt ${!bst.support ? 'adv-opt-active' : 'adv-opt'}" ${noneLocked ? `data-support-locked="1" title="${supFloor} is required by Agentic AI - Advanced and can't be reduced."` : 'data-support="none"'} style="cursor:${noneLocked ? 'not-allowed' : 'pointer'};opacity:${noneLocked ? '0.45' : '1'};padding:10px 16px;border-radius:10px;border:1.5px solid ${!bst.support ? '#003080' : '#e5e7eb'};background:${!bst.support ? '#eff6ff' : '#f9fafb'};font-size:13px;font-weight:600;color:${!bst.support ? '#003080' : '#374151'}">
             ${noneLocked ? '🔒 ' : ''}Keep included<br><span style="font-weight:400;font-size:12px;opacity:0.65">${baseSupport}</span>
           </div>
           ${supportOpts.map(o => { const oLocked = !!supFloor && supportOrder[o.name] < supportOrder[supFloor]; return `
@@ -2987,7 +2987,7 @@ function renderStepAdvantage() {
             ${o.name}<br><span style="font-weight:400;font-size:12px;color:#6b7280">+${fmt(o.price * discFactor)} / yr</span>
           </div>`; }).join('')}
         </div>
-        ${supFloor ? `<div style="margin-top:10px;font-size:12px;font-weight:600;color:#166534;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 12px">🔒 ${supFloor} is required by Agentic: AI - Advanced and can't be reduced.</div>` : ''}` : `
+        ${supFloor ? `<div style="margin-top:10px;font-size:12px;font-weight:600;color:#166534;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:8px 12px">🔒 ${supFloor} is required by Agentic AI - Advanced and can't be reduced.</div>` : ''}` : `
         <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#6b7280;margin-bottom:14px">Support Upgrade</div>
         <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:12px 16px;font-size:13px;font-weight:600;color:#166534">
           ✓ ${baseSupport} — highest support level included in your tier
@@ -3127,11 +3127,11 @@ function renderStep3() {
       ? `<div class="ai-bundle-badge" style="background:#f3f4f6;color:#6b7280;border:1px solid #d1d5db;border-radius:4px;padding:2px 7px;font-size:10px;font-weight:600;display:inline-block;margin-bottom:8px">Included in AI Bundle</div>`
       : '';
 
-    // Availability / deployment note (descriptive only — e.g. Agentic: AI - Advanced).
+    // Availability / deployment note (descriptive only — e.g. Agentic AI - Advanced).
     const availabilityNote = mod.availabilityNote
       ? `<div class="ai-availability-note" style="font-size:11px;color:#6b7280;margin-top:6px">${mod.availabilityNote}</div>`
       : '';
-    // Agentic: AI - Advanced auto-adds Semantic Search (+ Solutions Library) and upgrades
+    // Agentic AI - Advanced auto-adds Semantic Search (+ Solutions Library) and upgrades
     // support to Advantage Silver — surface that with the same badge language as the KG/Enrich rule.
     const agenticReqBadge = (stateKey === 'agenticAdvanced' && selected)
       ? `<div class="uc-enrich-req" style="background:#dcfce7;color:#166534;border:1px solid #86efac;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;margin-top:6px;margin-bottom:4px">✓ Requires Semantic Search &amp; Advantage Silver — both auto-added to your quote (Semantic Search brings the bundled Solutions Library with it).</div>`
@@ -3694,7 +3694,7 @@ function renderStep7() {
   const tier = state.foundation.selectedTier;
   const tierName = C.foundation_tiers[tier]?.name || '—';
   const aiSelected = Object.entries(state.aiSuite).filter(([,v])=>v).map(([k])=>({
-    enrich:'Enrich',semantic:'Semantic Search',transcription:'Transcription',agenticBYOAI:'BYO AI',byoAIAdvanced:'BYO AI - Advanced',byoAIGraph:'BYO AI - Graph'
+    enrich:'Enrich',semantic:'Semantic Search',transcription:'Transcription',agenticBYOAI:'BYOAI',byoAIAdvanced:'BYOAI - Advanced',byoAIGraph:'BYOAI - Graph'
   }[k]||k));
   const ucPrimary = state.useCases.foundationOnly ? 'Foundation only' : 'Solution Pack';
   const ucSec = '';
@@ -3706,7 +3706,7 @@ function renderStep7() {
     state.enhancedCap.ecc && state.enhancedCap.ecc.selected && 'ECC (Enterprise Collection Centre)',
     state.enhancedCap.legal_hold?.selected       && 'Nuix Automate Legal Hold',
     state.enhancedCap.automated_relativity?.selected && 'Automated Relativity Export and Orchestration',
-    state.enhancedCap.abbyy?.selected            && 'ABBYY OCR',
+    state.enhancedCap.abbyy?.selected            && 'ABBYY OCR SERVER',
     Object.values(state.enhancedCap.q1_dynamics?.connectors||{}).some(v=>v) && 'Q1 Dynamics',
     state.enhancedCap.t3k?.selected              && 'T3K (Media Analysis)',
     state.enhancedCap.veritone?.selected         && 'Veritone',
@@ -3773,7 +3773,7 @@ function renderStep7() {
   // Section 2 — AI Suite (Solutions Library is bundled at $0 with Enrich/Semantic
   // Search/Transcription — it's appended below as the last row in this section
   // rather than its own section)
-  const aiDisplayMap3 = { aiBundle: ['NEOAIBNDL01','AI Bundle'], enrich: ['NEOAI001','Enrich'], semantic: ['NEOS001','Semantic Search'], transcription: ['NEOS002','Transcription'], agenticBYOAI: ['NEOAI002','BYO AI'], byoAIAdvanced: ['NEOAI003','BYO AI - Advanced'], byoAIGraph: ['NEOAI004','BYO AI - Graph'], agenticAdvanced: ['NEOAI005','Agentic: AI - Advanced'] };
+  const aiDisplayMap3 = { aiBundle: ['NEOAIBNDL01','AI Bundle'], enrich: ['NEOAI001','Enrich'], semantic: ['NEOS001','Semantic Search'], transcription: ['NEOS002','Transcription'], agenticBYOAI: ['NEOAI002','BYOAI'], byoAIAdvanced: ['NEOAI003','BYOAI - Advanced'], byoAIGraph: ['NEOAI004','BYOAI - Graph'], agenticAdvanced: ['NEOAI005','Agentic AI - Advanced'] };
   Object.entries(state.aiSuite).forEach(([key, on]) => {
     if (on && refSize3 && aiDisplayMap3[key]) {
       const [base3, aiName3] = aiDisplayMap3[key];
@@ -3869,7 +3869,7 @@ function renderStep7() {
   }
   if (['agenticBYOAI', 'byoAIAdvanced', 'byoAIGraph'].some(k => state.aiSuite[k])) {
     const byoRate5 = b2 ? b2.training_hour : (C.foundation_boosters[refTier3]?.training_hour || 0);
-    skuRows.push({ section: 'consulting', sku: 'CSLT107', name: 'Nuix Advantage – Top Up 24 Hours (BYO AI Implementation)', qty: 7, unit: 'Per 24-hr pack', layer: 'foundation', unitBaseUSD: byoRate5 });
+    skuRows.push({ section: 'consulting', sku: 'CSLT107', name: 'Nuix Advantage – Top Up 24 Hours (BYOAI Implementation)', qty: 7, unit: 'Per 24-hr pack', layer: 'foundation', unitBaseUSD: byoRate5 });
   }
   if (state.advantageServices?.implementationPackage)
     skuRows.push({ section: 'consulting', sku: 'CSLT300', name: 'Nuix Neo Foundation Implementation Package', qty: 1, unit: 'Per instance', layer: 'consulting', unitBaseUSD: listPriceUSD(C.consulting.cslt300_prices), year1Only: true });
@@ -4275,7 +4275,7 @@ function buildSkuRows() {
   const refTier     = tier;
   const refTierSize = refTier === 'light' ? 'S' : refTier === 'core' ? 'MD' : refTier === 'rapid' ? 'L' : tierSize;
   const refTierName = tierDisplayName(refTier);
-  const aiDisplayMap = { aiBundle: ['NEOAIBNDL01','AI Bundle'], enrich: ['NEOAI001','Enrich'], semantic: ['NEOS001','Semantic Search'], transcription: ['NEOS002','Transcription'], agenticBYOAI: ['NEOAI002','BYO AI'], byoAIAdvanced: ['NEOAI003','BYO AI - Advanced'], byoAIGraph: ['NEOAI004','BYO AI - Graph'], agenticAdvanced: ['NEOAI005','Agentic: AI - Advanced'] };
+  const aiDisplayMap = { aiBundle: ['NEOAIBNDL01','AI Bundle'], enrich: ['NEOAI001','Enrich'], semantic: ['NEOS001','Semantic Search'], transcription: ['NEOS002','Transcription'], agenticBYOAI: ['NEOAI002','BYOAI'], byoAIAdvanced: ['NEOAI003','BYOAI - Advanced'], byoAIGraph: ['NEOAI004','BYOAI - Graph'], agenticAdvanced: ['NEOAI005','Agentic AI - Advanced'] };
   Object.entries(state.aiSuite).forEach(([key, on]) => {
     if (on && refTierSize && aiDisplayMap[key]) {
       const [base, name] = aiDisplayMap[key];
@@ -4285,7 +4285,7 @@ function buildSkuRows() {
   });
   if (['agenticBYOAI', 'byoAIAdvanced', 'byoAIGraph'].some(k => state.aiSuite[k])) {
     const byoRate = b ? b.training_hour : 0;
-    rows.push({ sku: 'CSLT107', name: 'Nuix Advantage – Top Up 24 Hours (BYO AI Implementation)', qty: 7, unit: 'Per 24-hr pack', notes: 'Min. 160 hrs for BYO AI', layer: 'foundation', unitBaseUSD: byoRate, key: 'ai_byoTraining', category: 'nuixServices' });
+    rows.push({ sku: 'CSLT107', name: 'Nuix Advantage – Top Up 24 Hours (BYOAI Implementation)', qty: 7, unit: 'Per 24-hr pack', notes: 'Min. 160 hrs for BYOAI', layer: 'foundation', unitBaseUSD: byoRate, key: 'ai_byoTraining', category: 'nuixServices' });
   }
 
   // ── Use Cases ────────────────────────────────────────────────────────────────
@@ -5195,7 +5195,7 @@ function bindStepEvents() {
         return;
       }
 
-      // Agentic: AI - Advanced auto-adds Semantic Search (+ Solutions Library) and upgrades
+      // Agentic AI - Advanced auto-adds Semantic Search (+ Solutions Library) and upgrades
       // support to Advantage Silver, which changes other cards and the summary — so apply the
       // dependencies and re-render the whole step rather than patching this one card.
       if (key === 'agenticAdvanced') {
@@ -5205,7 +5205,7 @@ function bindStepEvents() {
         return;
       }
 
-      // If turning on a BYO AI option, deselect the other two first
+      // If turning on a BYOAI option, deselect the other two first
       if (turningOn && byoAIKeys.includes(key)) {
         byoAIKeys.filter(k => k !== key).forEach(other => {
           state.aiSuite[other] = false;
@@ -5234,7 +5234,7 @@ function bindStepEvents() {
         if (warning && warning.classList.contains('byo-ai-warning')) {
           warning.style.display = state.aiSuite[key] ? 'block' : 'none';
         }
-        // Hide warnings on deselected BYO AI cards
+        // Hide warnings on deselected BYOAI cards
         byoAIKeys.filter(k => k !== key).forEach(other => {
           const otherCard = document.querySelector(`[data-ai="${other}"]`);
           if (otherCard) {
@@ -5247,7 +5247,7 @@ function bindStepEvents() {
       }
       if (key === 'byoAIGraph' && state.aiSuite[key]) {
         // Default to the Small bundle only if a bundle isn't already configured — don't
-        // downgrade a bundle the user picked manually before enabling BYO AI - Graph.
+        // downgrade a bundle the user picked manually before enabling BYOAI - Graph.
         // Track that Graph is the one that turned it on, so switching Graph back off
         // can remove it again — but only if the user hasn't since made it their own by
         // picking a bundle tier directly.
@@ -5315,7 +5315,7 @@ function bindStepEvents() {
       const key = card.dataset.visBundle;
       const alreadySelectedSameTier = state.visualisation.selected && state.visualisation.bundleTier === key;
       // Any direct click here is the user taking ownership of the bundle — clear the
-      // "BYO AI - Graph auto-added this" flag so turning Graph off later leaves it alone.
+      // "BYOAI - Graph auto-added this" flag so turning Graph off later leaves it alone.
       state.visualisation.byoGraphAutoSelected = false;
       if (alreadySelectedSameTier) {
         applyKgEnrichDependency(false);
@@ -5467,7 +5467,7 @@ function bindBoosterEvents() {
     opt.addEventListener('click', () => {
       const key = opt.dataset.support;
       // Hard block: refuse any selection that would drop the effective Advantage level
-      // below a required floor (e.g. Agentic: AI - Advanced requires Silver). The locked
+      // below a required floor (e.g. Agentic AI - Advanced requires Silver). The locked
       // option is also greyed out in the UI; this is the belt-and-braces guard.
       const req = getRequiredSupportLevel();
       if (req) {
@@ -5759,7 +5759,7 @@ function generateFullQuote() {
   if (ec.automated_relativity?.selected) ecSelected.push('Automated Relativity Export and Orchestration');
   if (ec.abbyy?.selected) {
     const abbyyPkg = C.enhanced_capabilities.third_party.abbyy.packages.find(p => p.key === (ec.abbyy.pkg || 'abbfr002'));
-    ecSelected.push(`ABBYY OCR (${ec.abbyy.qty || 1} × ${abbyyPkg?.name || ec.abbyy.pkg})`);
+    ecSelected.push(`ABBYY OCR SERVER (${ec.abbyy.qty || 1} × ${abbyyPkg?.name || ec.abbyy.pkg})`);
   }
   const q1Sel = Object.entries(ec.q1_dynamics?.connectors||{}).filter(([,v])=>v).map(([k])=>C.enhanced_capabilities.third_party.q1_dynamics.connectors.find(c=>c.key===k)?.name).filter(Boolean);
   if (q1Sel.length)               ecSelected.push(`Q1 Dynamics (${q1Sel.join(', ')})`);
@@ -6700,7 +6700,7 @@ function generateBudgetQuote(variant) {
   }
 
   // 4 — AI SKUs
-  const aiDisplayMap = { aiBundle: ['NEOAIBNDL01','AI Bundle'], enrich: ['NEOAI001','Enrich'], semantic: ['NEOS001','Semantic Search'], transcription: ['NEOS002','Transcription'], agenticBYOAI: ['NEOAI002','BYO AI'], byoAIAdvanced: ['NEOAI003','BYO AI - Advanced'], byoAIGraph: ['NEOAI004','BYO AI - Graph'], agenticAdvanced: ['NEOAI005','Agentic: AI - Advanced'] };
+  const aiDisplayMap = { aiBundle: ['NEOAIBNDL01','AI Bundle'], enrich: ['NEOAI001','Enrich'], semantic: ['NEOS001','Semantic Search'], transcription: ['NEOS002','Transcription'], agenticBYOAI: ['NEOAI002','BYOAI'], byoAIAdvanced: ['NEOAI003','BYOAI - Advanced'], byoAIGraph: ['NEOAI004','BYOAI - Graph'], agenticAdvanced: ['NEOAI005','Agentic AI - Advanced'] };
   Object.entries(state.aiSuite).forEach(([key, on]) => {
     if (on && refTierSize2 && aiDisplayMap[key]) {
       const [base, name] = aiDisplayMap[key];
@@ -6764,7 +6764,7 @@ function generateBudgetQuote(variant) {
     if ((ec.veritone.additional_langs || 0) > 0) rows.push({ sku: 'VERTSLTLANS', name: 'Veritone – Translation (Additional Language)', qty: ec.veritone.additional_langs, unit: 'Per language/yr', layer: 'enhanced', unitBaseUSD: vtP.price_additional_language });
   }
 
-  // 6 — Advantage & Implementation (training hours, support, BYO AI training, implementation, consulting)
+  // 6 — Advantage & Implementation (training hours, support, BYOAI training, implementation, consulting)
   // Training hours booster
   if (state.pricingModel === 'consumption') {
     const trainingRate = C.foundation_boosters[refTier2]?.training_hour || 0;
@@ -6790,10 +6790,10 @@ function generateBudgetQuote(variant) {
       rows.push({ sku: neoSupportUpgradeSku(bst.support, t.support), name: `Support Upgrade – ${supNames[bst.support]}`, qty: 1, unit: 'Per year', layer: 'foundation', unitBaseUSD: getSupportIncrementalCost(bst.support, t.support) });
     }
   }
-  // BYO AI implementation training hours
+  // BYOAI implementation training hours
   if (['agenticBYOAI', 'byoAIAdvanced', 'byoAIGraph'].some(k => state.aiSuite[k])) {
     const byoRate = b ? b.training_hour : (C.foundation_boosters[refTier2]?.training_hour || 0);
-    rows.push({ sku: 'CSLT107', name: 'Nuix Advantage – Top Up 24 Hours (BYO AI Implementation)', qty: 7, unit: 'Per 24-hr pack', layer: 'foundation', unitBaseUSD: byoRate });
+    rows.push({ sku: 'CSLT107', name: 'Nuix Advantage – Top Up 24 Hours (BYOAI Implementation)', qty: 7, unit: 'Per 24-hr pack', layer: 'foundation', unitBaseUSD: byoRate });
   }
   // Implementation package & consulting
   if (state.advantageServices?.implementationPackage) {
@@ -7195,7 +7195,7 @@ function generateBundledQuote() {
     ...(ec.ecc && ec.ecc.selected ? [C.enhanced_capabilities.nuix_modules.ecc?.name] : []),
     ...(ec.legal_hold?.selected ? [`Nuix Automate Legal Hold (${ec.legal_hold.custodians} custodian${ec.legal_hold.custodians>1?'s':''})`] : []),
     ...(ec.automated_relativity?.selected ? ['Automated Relativity Export and Orchestration'] : []),
-    ...(ec.abbyy?.selected ? ['ABBYY OCR'] : []),
+    ...(ec.abbyy?.selected ? ['ABBYY OCR SERVER'] : []),
     ...(Object.values(ec.q1_dynamics?.connectors||{}).some(v=>v) ? ['Q1 Dynamics'] : []),
     ...(ec.t3k?.selected ? ['T3K (Media Analysis)'] : []),
     ...(ec.veritone?.selected ? ['Veritone'] : []),
@@ -7948,18 +7948,18 @@ function showSKUListPage() {
     ['Layer 2 – AI Suite','NEOS002S','Transcription – Standard','Per year','$50,000','Includes Solutions Library'],
     ['Layer 2 – AI Suite','NEOS002MD','Transcription – Accelerate','Per year','$115,000','Includes Solutions Library'],
     ['Layer 2 – AI Suite','NEOS002L','Transcription – Performance','Per year','$200,000','Includes Solutions Library'],
-    ['Layer 2 – AI Suite','NEOAI002S','BYO AI – Standard','Per year','$100,000',''],
-    ['Layer 2 – AI Suite','NEOAI002MD','BYO AI – Accelerate','Per year','$135,000',''],
-    ['Layer 2 – AI Suite','NEOAI002L','BYO AI – Performance','Per year','$200,000',''],
-    ['Layer 2 – AI Suite','NEOAI003S','BYO AI - Advanced – Standard','Per year','$180,000',''],
-    ['Layer 2 – AI Suite','NEOAI003MD','BYO AI - Advanced – Accelerate','Per year','$240,000',''],
-    ['Layer 2 – AI Suite','NEOAI003L','BYO AI - Advanced – Performance','Per year','$360,000',''],
-    ['Layer 2 – AI Suite','NEOAI004S','BYO AI - Graph – Standard','Per year','$300,000','Requires Knowledge Graph — auto-added as a separate line item'],
-    ['Layer 2 – AI Suite','NEOAI004MD','BYO AI - Graph – Accelerate','Per year','$400,000','Requires Knowledge Graph — auto-added as a separate line item'],
-    ['Layer 2 – AI Suite','NEOAI004L','BYO AI - Graph – Performance','Per year','$600,000','Requires Knowledge Graph — auto-added as a separate line item'],
-    ['Layer 2 – AI Suite','NEOAI005S','Agentic: AI - Advanced – Standard','Per year','$240,000','Neo 3.0 · Local Deployment only · Requires Semantic Search + Advantage Silver · Includes Solutions Library'],
-    ['Layer 2 – AI Suite','NEOAI005MD','Agentic: AI - Advanced – Accelerate','Per year','$400,000','Neo 3.0 · Local Deployment only · Requires Semantic Search + Advantage Silver · Includes Solutions Library'],
-    ['Layer 2 – AI Suite','NEOAI005L','Agentic: AI - Advanced – Performance','Per year','$600,000','Neo 3.0 · Local Deployment only · Requires Semantic Search + Advantage Silver · Includes Solutions Library'],
+    ['Layer 2 – AI Suite','NEOAI002S','BYOAI – Standard','Per year','$100,000',''],
+    ['Layer 2 – AI Suite','NEOAI002MD','BYOAI – Accelerate','Per year','$135,000',''],
+    ['Layer 2 – AI Suite','NEOAI002L','BYOAI – Performance','Per year','$200,000',''],
+    ['Layer 2 – AI Suite','NEOAI003S','BYOAI - Advanced – Standard','Per year','$180,000',''],
+    ['Layer 2 – AI Suite','NEOAI003MD','BYOAI - Advanced – Accelerate','Per year','$240,000',''],
+    ['Layer 2 – AI Suite','NEOAI003L','BYOAI - Advanced – Performance','Per year','$360,000',''],
+    ['Layer 2 – AI Suite','NEOAI004S','BYOAI - Graph – Standard','Per year','$300,000','Requires Knowledge Graph — auto-added as a separate line item'],
+    ['Layer 2 – AI Suite','NEOAI004MD','BYOAI - Graph – Accelerate','Per year','$400,000','Requires Knowledge Graph — auto-added as a separate line item'],
+    ['Layer 2 – AI Suite','NEOAI004L','BYOAI - Graph – Performance','Per year','$600,000','Requires Knowledge Graph — auto-added as a separate line item'],
+    ['Layer 2 – AI Suite','NEOAI005S','Agentic AI - Advanced – Standard','Per year','$240,000','Neo 3.0 · Local Deployment only · Requires Semantic Search + Advantage Silver · Includes Solutions Library'],
+    ['Layer 2 – AI Suite','NEOAI005MD','Agentic AI - Advanced – Accelerate','Per year','$400,000','Neo 3.0 · Local Deployment only · Requires Semantic Search + Advantage Silver · Includes Solutions Library'],
+    ['Layer 2 – AI Suite','NEOAI005L','Agentic AI - Advanced – Performance','Per year','$600,000','Neo 3.0 · Local Deployment only · Requires Semantic Search + Advantage Silver · Includes Solutions Library'],
     ['Layer 2 – AI Suite','NEOSLIBS','Solutions Library – Standard','Per year','$0','Bundled at no charge with Enrich/Semantic Search/Transcription'],
     ['Layer 2 – AI Suite','NEOSLIBMD','Solutions Library – Accelerate','Per year','$0','Bundled at no charge with Enrich/Semantic Search/Transcription'],
     ['Layer 2 – AI Suite','NEOSLIBL','Solutions Library – Performance','Per year','$0','Bundled at no charge with Enrich/Semantic Search/Transcription'],
@@ -8386,7 +8386,7 @@ function showPricingGuide() {
           </div>
           <div class="stack-layer l2">
             <div class="stack-head"><span class="stack-num">Step 2</span><span class="stack-name">AI Suite</span><span class="stack-price">$50K – $600K / yr</span></div>
-            <div class="stack-body">AI-powered processing modules: Enrich, Semantic Search, Transcription, BYO AI, BYO AI - Advanced, and BYO AI - Graph. Priced per Foundation tier. Enrich, Semantic Search and Transcription each include the Solutions Library — pre-packaged OOTB workflows, dashboards and reports — bundled automatically at no extra charge, and buying all three individually auto-upgrades the quote to the discounted AI Bundle.</div>
+            <div class="stack-body">AI-powered processing modules: Enrich, Semantic Search, Transcription, BYOAI, BYOAI - Advanced, and BYOAI - Graph. Priced per Foundation tier. Enrich, Semantic Search and Transcription each include the Solutions Library — pre-packaged OOTB workflows, dashboards and reports — bundled automatically at no extra charge, and buying all three individually auto-upgrades the quote to the discounted AI Bundle.</div>
           </div>
           <div class="stack-layer l1">
             <div class="stack-head"><span class="stack-num">Step 1</span><span class="stack-name">Nuix Neo Foundation</span><span class="stack-price">$155K – $720K+ / yr</span></div>
@@ -8546,7 +8546,7 @@ function showPricingGuide() {
         <span class="collapse-icon">&#8964;</span>
       </div>
       <div class="section-body">
-        <p class="section-intro">AI modules are annual add-ons priced per Foundation tier. Enrich, Semantic Search and Transcription each include the Solutions Library at no extra charge — priced up accordingly. The AI Bundle packages all three (plus the Solutions Library) in one SKU at 30% below buying them separately, and is mutually exclusive with selecting them individually — selecting all three individually auto-upgrades the quote to the Bundle. BYO AI variants carry a significant premium reflecting LLM orchestration and custom workflow capability. BYO AI - Graph requires Knowledge Graph and Enrich (or the AI Bundle), each auto-added to the quote.</p>
+        <p class="section-intro">AI modules are annual add-ons priced per Foundation tier. Enrich, Semantic Search and Transcription each include the Solutions Library at no extra charge — priced up accordingly. The AI Bundle packages all three (plus the Solutions Library) in one SKU at 30% below buying them separately, and is mutually exclusive with selecting them individually — selecting all three individually auto-upgrades the quote to the Bundle. BYOAI variants carry a significant premium reflecting LLM orchestration and custom workflow capability. BYOAI - Graph requires Knowledge Graph and Enrich (or the AI Bundle), each auto-added to the quote.</p>
         <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px 18px;margin-bottom:16px">
           <div style="font-size:13px;font-weight:700;color:#1e40af;margin-bottom:4px">Solutions Library — bundled, not sold standalone</div>
           <p style="font-size:13px;color:#374151;line-height:1.6;margin-bottom:8px">Pre-configured workflows, dashboards and reports for Investigations, Legal and Data Privacy. No longer sold or priced separately — it's included automatically at no charge with any of Enrich, Semantic Search or Transcription, and still appears as its own $0 SKU on the quote and order so it's provisioned to the customer.</p>
@@ -8556,13 +8556,13 @@ function showPricingGuide() {
           <thead><tr><th>Module</th><th class="right">Standard</th><th class="right">Accelerate</th><th class="right">Performance</th></tr></thead>
           <tbody>
             <tr><td><strong>AI Bundle</strong><span class="incl-tag" style="background:#dcfce7;color:#166534;border-color:#86efac;margin-left:6px">Save 30%</span><div class="sub-text">Enrich + Semantic Search + Transcription + Solutions Library, one SKU · 30% below buying separately</div></td><td class="price-cell" style="text-align:right">$105,000</td><td class="price-cell" style="text-align:right">$241,500</td><td class="price-cell" style="text-align:right">$420,000</td></tr>
-            <tr><td><strong>Enrich</strong><div class="sub-text">Auto-classify and enrich data with metadata and tags · includes Solutions Library</div></td><td class="price-cell" style="text-align:right">$50,000</td><td class="price-cell" style="text-align:right">$115,000</td><td class="price-cell" style="text-align:right">$200,000</td></tr>
-            <tr><td><strong>Semantic Search</strong><div class="sub-text">Deep semantic search beyond keyword matching · includes Solutions Library</div></td><td class="price-cell" style="text-align:right">$50,000</td><td class="price-cell" style="text-align:right">$115,000</td><td class="price-cell" style="text-align:right">$200,000</td></tr>
-            <tr><td><strong>Transcription</strong><div class="sub-text">Convert audio/video files to searchable text · includes Solutions Library</div></td><td class="price-cell" style="text-align:right">$50,000</td><td class="price-cell" style="text-align:right">$115,000</td><td class="price-cell" style="text-align:right">$200,000</td></tr>
-            <tr><td><strong>BYO AI</strong><div class="sub-text">Bring your own LLM; build custom AI-powered workflows</div></td><td class="price-cell" style="text-align:right">$100,000</td><td class="price-cell" style="text-align:right">$135,000</td><td class="price-cell" style="text-align:right">$200,000</td></tr>
-            <tr><td><strong>BYO AI - Advanced</strong><div class="sub-text">Includes all standard BYO AI features, plus advanced LLM orchestration with enhanced model capabilities and custom AI workflows at scale</div></td><td class="price-cell" style="text-align:right">$180,000</td><td class="price-cell" style="text-align:right">$240,000</td><td class="price-cell" style="text-align:right">$360,000</td></tr>
-            <tr><td><strong>BYO AI - Graph</strong><div class="sub-text">Includes all standard BYO AI and BYO AI - Advanced features, plus graph-powered AI combining knowledge graph analytics with LLM workflows. Requires a separate Knowledge Graph order (auto-added to the quote as its own line item).</div></td><td class="price-cell" style="text-align:right">$300,000</td><td class="price-cell" style="text-align:right">$400,000</td><td class="price-cell" style="text-align:right">$600,000</td></tr>
-            <tr><td><strong>Agentic: AI - Advanced</strong><div class="sub-text">AI-powered case review and investigation — document Q&amp;A, summarisation, translation, timeline generation, automated tagging and agentic workflows, with governance, security, audit logging and enterprise LLM support. Neo 3.0 · Local Deployment only · requires Semantic Search + Advantage Silver (each auto-added to the quote) · includes Solutions Library.</div></td><td class="price-cell" style="text-align:right">$240,000</td><td class="price-cell" style="text-align:right">$400,000</td><td class="price-cell" style="text-align:right">$600,000</td></tr>
+            <tr><td><strong>Enrich</strong><div class="sub-text">Nuix Owned AI: 300+ out-of-the-box models (with a no-code model builder for customization) for classification, categorization, risk scoring, and fact extraction. Fully integrated with Nuix Neo, with output searchable in Investigate.</div></td><td class="price-cell" style="text-align:right">$50,000</td><td class="price-cell" style="text-align:right">$115,000</td><td class="price-cell" style="text-align:right">$200,000</td></tr>
+            <tr><td><strong>Semantic Search</strong><div class="sub-text">Nuix Integrated AI: Use natural language queries to semantically search both text and images across Nuix Neo. (Requires a customer-owned GPU.) Includes facial recognition on Neo v2.2+.</div></td><td class="price-cell" style="text-align:right">$50,000</td><td class="price-cell" style="text-align:right">$115,000</td><td class="price-cell" style="text-align:right">$200,000</td></tr>
+            <tr><td><strong>Transcription</strong><div class="sub-text">Nuix Integrated AI: Transcribe the audio tracks of multimedia files (audio and video) into searchable text.</div></td><td class="price-cell" style="text-align:right">$50,000</td><td class="price-cell" style="text-align:right">$115,000</td><td class="price-cell" style="text-align:right">$200,000</td></tr>
+            <tr><td><strong>BYOAI</strong><div class="sub-text">Nuix Gen AI Framework (Connected Generative AI): (Includes Gen AI Services Framework.) Connect to LLMs (externally sourced, customer-selected generative large language models) and run automated prompts across individual Nuix items using Nuix Neo Automate workflows that write AI enrichment back to the items. (Prompt on Document, Prompt on Images, Transcribe Items [LLM-powered OCR], and Extract Entities [LLM-powered entity extraction].)</div></td><td class="price-cell" style="text-align:right">$100,000</td><td class="price-cell" style="text-align:right">$135,000</td><td class="price-cell" style="text-align:right">$200,000</td></tr>
+            <tr><td><strong>BYOAI - Advanced</strong><div class="sub-text">Nuix Gen AI Framework (Connected Generative AI): (Includes Gen AI Services Framework + BYOAI features.) Connect to LLMs (externally sourced, customer-selected generative large language models) and run automated prompts across sets of Nuix items using Nuix Neo Automate workflows that create consolidated outputs based on analysis of the entire set of items selected. (Prompt on Set, Group Prompt on Set, Markdown Report, and table-driven prompt insertion for documents, images, and sets.)</div></td><td class="price-cell" style="text-align:right">$180,000</td><td class="price-cell" style="text-align:right">$240,000</td><td class="price-cell" style="text-align:right">$360,000</td></tr>
+            <tr><td><strong>BYOAI - Graph</strong><div class="sub-text">Nuix Gen AI Framework (Connected Generative AI): (Includes Gen AI Services Framework + BYOAI and BYOAI - Advanced features.) Connect to LLMs (externally sourced, customer-selected generative large language models) and use them to create knowledge graphs that capture the relationships within a single document and how they relate to the entire set. (Generate Ontology, Extract to Knowledge Graph, and Resolve/Merge Knowledge Graph Entities.) Requires a separate Knowledge Graph order (auto-added to the quote as its own line item).</div></td><td class="price-cell" style="text-align:right">$300,000</td><td class="price-cell" style="text-align:right">$400,000</td><td class="price-cell" style="text-align:right">$600,000</td></tr>
+            <tr><td><strong>Agentic AI - Advanced</strong><div class="sub-text">Nuix Gen AI Framework (Connected Generative AI): (Includes Gen AI Services Framework.) Connect to LLMs (externally sourced, customer-selected generative large language models) for ad hoc, conversational investigation with autonomous tool selection, knowledge graph awareness, and source-linked answers. Neo 3.0 · Local Deployment only · requires Semantic Search + Advantage Silver (each auto-added to the quote) · includes Solutions Library.</div></td><td class="price-cell" style="text-align:right">$240,000</td><td class="price-cell" style="text-align:right">$400,000</td><td class="price-cell" style="text-align:right">$600,000</td></tr>
           </tbody>
         </table>
       </div>
@@ -8650,7 +8650,7 @@ function showPricingGuide() {
             <tr><td><strong>Adaptive Security</strong></td><td>Per endpoint / user / server /yr</td><td class="price-cell" style="text-align:right">$20/endpoint &nbsp;·&nbsp; $3,000/user &nbsp;·&nbsp; $30,000/server</td></tr>
             <tr><td><strong>ECC (Enterprise Collection Centre)</strong></td><td>Per endpoint/yr</td><td class="price-cell" style="text-align:right">$8/endpoint</td></tr>
             <tr><td><strong>Nuix Automate Legal Hold</strong></td><td>Per custodian/month</td><td class="price-cell" style="text-align:right">$2</td></tr>
-            <tr><td><strong>ABBYY OCR</strong></td><td>Per page-volume package/yr</td><td class="price-cell" style="text-align:right">$1,588 (100K) – $8,624 (1M pages)</td></tr>
+            <tr><td><strong>ABBYY OCR SERVER</strong></td><td>Per page-volume package/yr</td><td class="price-cell" style="text-align:right">$1,588 (100K) – $8,624 (1M pages)</td></tr>
             <tr><td><strong>Q1 Dynamics</strong></td><td>Per connector/yr (20 connectors available)</td><td class="price-cell" style="text-align:right">$11,060 – $53,460 / connector</td></tr>
             <tr><td><strong>T3K (Media Analysis)</strong></td><td>Connector + volume tier or user tier /yr</td><td class="price-cell" style="text-align:right">$22,000/connector &nbsp;·&nbsp; $32,000–$154,000 (TB) &nbsp;·&nbsp; $20,440–$53,200 (users)</td></tr>
             <tr><td><strong>Veritone</strong></td><td>Connector + transcription tier + translation /yr</td><td class="price-cell" style="text-align:right">$22,000/connector &nbsp;·&nbsp; $33,010–$220,000 transcription &nbsp;·&nbsp; $27,500/1st lang</td></tr>
@@ -8673,7 +8673,7 @@ function showPricingGuide() {
             <tr><td class="left"><strong>Nuix Discover (SaaS or On-Prem)</strong><div class="sub-text">Review, analytics &amp; production platform</div></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
             <tr><td class="left"><strong>Adaptive Security</strong><div class="sub-text">Endpoint, user &amp; server monitoring</div></td><td class="check">✓</td><td class="dash">—</td><td class="check">✓</td></tr>
             <tr><td class="left"><strong>ECC (Enterprise Collection Centre)</strong><div class="sub-text">Capture &amp; review Teams, Slack, email</div></td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td></tr>
-            <tr><td class="left"><strong>ABBYY OCR</strong><div class="sub-text">Scanned document recognition</div></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+            <tr><td class="left"><strong>ABBYY OCR SERVER</strong><div class="sub-text">Scanned document recognition</div></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
             <tr><td class="left"><strong>Q1 Dynamics Connectors</strong><div class="sub-text">Enterprise system data collection</div></td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
             <tr><td class="left"><strong>T3K (Media Analysis)</strong><div class="sub-text">Image/video classification &amp; CSAM detection</div></td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td></tr>
             <tr><td class="left"><strong>Veritone (Transcription &amp; Translation)</strong><div class="sub-text">AI-powered multimedia transcription &amp; translation</div></td><td class="check">✓</td><td class="check">✓</td><td class="dash">—</td></tr>
@@ -8882,9 +8882,9 @@ function showPricingGuide() {
                 <div class="sb-toggle" data-name="Enrich"          data-prices="30000,30000,50000" onclick="sbToggle(this)"><div class="sb-toggle-left"><div class="sb-toggle-dot"></div><div class="sb-toggle-name">Enrich</div></div><div class="sb-toggle-price sb-tprice">$30K / $30K / $50K</div></div>
                 <div class="sb-toggle" data-name="Semantic Search" data-prices="30000,30000,50000" onclick="sbToggle(this)"><div class="sb-toggle-left"><div class="sb-toggle-dot"></div><div class="sb-toggle-name">Semantic Search</div></div><div class="sb-toggle-price sb-tprice">$30K / $30K / $50K</div></div>
                 <div class="sb-toggle" data-name="Transcription"   data-prices="30000,30000,50000" onclick="sbToggle(this)"><div class="sb-toggle-left"><div class="sb-toggle-dot"></div><div class="sb-toggle-name">Transcription</div></div><div class="sb-toggle-price sb-tprice">$30K / $30K / $50K</div></div>
-                <div class="sb-toggle" data-name="BYO AI" data-prices="100000,135000,200000" onclick="sbToggle(this)"><div class="sb-toggle-left"><div class="sb-toggle-dot"></div><div class="sb-toggle-name">BYO AI</div></div><div class="sb-toggle-price sb-tprice">$100K / $135K / $200K</div></div>
-                <div class="sb-toggle" data-name="BYO AI - Advanced" data-prices="180000,240000,360000" onclick="sbToggle(this)"><div class="sb-toggle-left"><div class="sb-toggle-dot"></div><div class="sb-toggle-name">BYO AI - Advanced</div></div><div class="sb-toggle-price sb-tprice">$180K / $240K / $360K</div></div>
-                <div class="sb-toggle" data-name="BYO AI - Graph" data-prices="300000,400000,600000" onclick="sbToggle(this)"><div class="sb-toggle-left"><div class="sb-toggle-dot"></div><div class="sb-toggle-name">BYO AI - Graph</div></div><div class="sb-toggle-price sb-tprice">$300K / $400K / $600K</div></div>
+                <div class="sb-toggle" data-name="BYOAI" data-prices="100000,135000,200000" onclick="sbToggle(this)"><div class="sb-toggle-left"><div class="sb-toggle-dot"></div><div class="sb-toggle-name">BYOAI</div></div><div class="sb-toggle-price sb-tprice">$100K / $135K / $200K</div></div>
+                <div class="sb-toggle" data-name="BYOAI - Advanced" data-prices="180000,240000,360000" onclick="sbToggle(this)"><div class="sb-toggle-left"><div class="sb-toggle-dot"></div><div class="sb-toggle-name">BYOAI - Advanced</div></div><div class="sb-toggle-price sb-tprice">$180K / $240K / $360K</div></div>
+                <div class="sb-toggle" data-name="BYOAI - Graph" data-prices="300000,400000,600000" onclick="sbToggle(this)"><div class="sb-toggle-left"><div class="sb-toggle-dot"></div><div class="sb-toggle-name">BYOAI - Graph</div></div><div class="sb-toggle-price sb-tprice">$300K / $400K / $600K</div></div>
               </div>
             </div>
             <!-- Use Cases -->
@@ -9087,7 +9087,7 @@ function showBattleCards() {
         { point: 'Enterprise data scale', detail: 'Cellebrite is built for device-level forensics. Nuix scales to petabytes of enterprise data — email, cloud, file shares, databases — not just mobile devices.' },
         { point: 'Multi-source correlation', detail: 'Nuix correlates data across all sources simultaneously — mobile, email, Teams, SharePoint, network logs. Cellebrite works source by source.' },
         { point: 'Legal and compliance workflows', detail: 'Nuix has native legal hold, Relativity export, ECA and production capabilities. Cellebrite has no legal workflow — investigations without an output path.' },
-        { point: 'AI and analytics depth', detail: 'Nuix AI Suite (Enrich, Semantic, Transcription, BYO AI) provides automated classification and insight generation at scale. Cellebrite Pathfinder is limited to mobile data analytics.' },
+        { point: 'AI and analytics depth', detail: 'Nuix AI Suite (Enrich, Semantic, Transcription, BYOAI) provides automated classification and insight generation at scale. Cellebrite Pathfinder is limited to mobile data analytics.' },
         { point: 'Corporate investigations', detail: 'Cellebrite has limited traction in corporate HR, fraud and workplace misconduct investigations. Nuix is purpose-built for these workflows.' },
       ],
       objections: [
@@ -9418,7 +9418,7 @@ function generateOnePager() {
   }
 
   // AI Suite
-  const aiMap = { enrich: 'AI Enrichment', semantic: 'Semantic Search & Concept Analysis', transcription: 'AI Transcription', agenticBYOAI: 'BYO AI Integration', byoAIAdvanced: 'BYO AI - Advanced', byoAIGraph: 'BYO AI - Graph' };
+  const aiMap = { enrich: 'AI Enrichment', semantic: 'Semantic Search & Concept Analysis', transcription: 'AI Transcription', agenticBYOAI: 'BYOAI Integration', byoAIAdvanced: 'BYOAI - Advanced', byoAIGraph: 'BYOAI - Graph' };
   const aiDesc = { enrich: 'Automated entity extraction, classification and data enrichment across all data sources', semantic: 'Natural language search and concept clustering to surface connections without keyword dependency', transcription: 'Automated transcription of audio and video evidence at scale', agenticBYOAI: 'Connect your own AI models and automate custom investigation workflows', byoAIAdvanced: 'Advanced LLM orchestration with enhanced model capabilities and custom AI workflows at scale', byoAIGraph: 'Graph-powered AI combining knowledge graph analytics with custom LLM workflows and relationship intelligence' };
   Object.entries(aiMap).forEach(([k, label]) => {
     if (state.aiSuite[k]) inclusions.push({ icon: '&#129302;', label, detail: aiDesc[k] });

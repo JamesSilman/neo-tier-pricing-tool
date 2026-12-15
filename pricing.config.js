@@ -62,20 +62,20 @@
     // Enrich, Semantic Search and Transcription each bundle the Solutions Library's
     // dashboards, workflows and reports at no extra charge (see use_case_modules.solution_pack) —
     // priced up from 30k/30k/50k to reflect that bundled value.
-    enrich:         { name: 'Enrich',           question: 'Do you need to automatically classify and enrich your data with additional metadata and tags?',                 price: { light: 50000, core: 115000, rapid: 200000 } },
-    semantic:       { name: 'Semantic Search',  question: 'Do you need deep semantic search across text and images — understanding meaning and context beyond keyword matching? Includes facial recognition on Neo v2.2+.',                 price: { light: 50000, core: 115000, rapid: 200000 } },
-    transcription:  { name: 'Transcription',    question: 'Do you need to transcribe audio or video files into searchable, reviewable text?',                            price: { light: 50000, core: 115000, rapid: 200000 } },
-    agentic_byo_ai:  { name: 'BYO AI',           question: 'Do you want to bring your own Large Language Model (LLM) or build custom AI-powered automated workflows?',   price: { light: 100000, core: 135000, rapid: 200000 } },
-    byo_ai_advanced: { name: 'BYO AI - Advanced', question: 'Includes everything in standard BYO AI, plus advanced LLM orchestration with enhanced model capabilities and custom AI workflows at scale — do you need that extra depth?',   price: { light: 180000, core: 240000, rapid: 360000 } },
-    byo_ai_graph:    { name: 'BYO AI - Graph',    question: 'Includes everything in standard BYO AI and BYO AI - Advanced, plus graph-powered AI that combines knowledge graph analytics with custom LLM workflows and relationship intelligence — do you need that too?', price: { light: 300000, core: 400000, rapid: 600000 } },
+    enrich:         { name: 'Enrich',           question: 'Nuix Owned AI: 300+ out-of-the-box models (with a no-code model builder for customization) for classification, categorization, risk scoring, and fact extraction. Fully integrated with Nuix Neo, with output searchable in Investigate.',                 price: { light: 50000, core: 115000, rapid: 200000 } },
+    semantic:       { name: 'Semantic Search',  question: 'Nuix Integrated AI: Use natural language queries to semantically search both text and images across Nuix Neo. (Requires a customer-owned GPU.) Includes facial recognition on Neo v2.2+.',                 price: { light: 50000, core: 115000, rapid: 200000 } },
+    transcription:  { name: 'Transcription',    question: 'Nuix Integrated AI: Transcribe the audio tracks of multimedia files (audio and video) into searchable text.',                            price: { light: 50000, core: 115000, rapid: 200000 } },
+    agentic_byo_ai:  { name: 'BYOAI',           question: 'Nuix Gen AI Framework (Connected Generative AI): (Includes Gen AI Services Framework.) Connect to LLMs (externally sourced, customer-selected generative large language models) and run automated prompts across individual Nuix items using Nuix Neo Automate workflows that write AI enrichment back to the items. (Prompt on Document, Prompt on Images, Transcribe Items [LLM-powered OCR], and Extract Entities [LLM-powered entity extraction].)',   price: { light: 100000, core: 135000, rapid: 200000 } },
+    byo_ai_advanced: { name: 'BYOAI - Advanced', question: 'Nuix Gen AI Framework (Connected Generative AI): (Includes Gen AI Services Framework + BYOAI features.) Connect to LLMs (externally sourced, customer-selected generative large language models) and run automated prompts across sets of Nuix items using Nuix Neo Automate workflows that create consolidated outputs based on analysis of the entire set of items selected. (Prompt on Set, Group Prompt on Set, Markdown Report, and table-driven prompt insertion for documents, images, and sets.)',   price: { light: 180000, core: 240000, rapid: 360000 } },
+    byo_ai_graph:    { name: 'BYOAI - Graph',    question: 'Nuix Gen AI Framework (Connected Generative AI): (Includes Gen AI Services Framework + BYOAI and BYOAI - Advanced features.) Connect to LLMs (externally sourced, customer-selected generative large language models) and use them to create knowledge graphs that capture the relationships within a single document and how they relate to the entire set. (Generate Ontology, Extract to Knowledge Graph, and Resolve/Merge Knowledge Graph Entities.)', price: { light: 300000, core: 400000, rapid: 600000 } },
     // Agentic case-review & investigation layer built on Semantic Search. Business rule:
     // requires Semantic Search (which auto-includes the Solutions Library) and Advantage
     // Silver support — both auto-added when this is selected (see applyAgenticAdvancedDependencies
     // in app.js). Not part of the BYO/agentic-approval family:
-    // selectable alongside the BYO AI modules, no Oliver Harvey approval warning, no extra
+    // selectable alongside the BYOAI modules, no Oliver Harvey approval warning, no extra
     // training-hour packs. Neo 3.0 · Local Deployment only (descriptive note only — the tool
     // has no version/deployment gating).
-    agentic_advanced: { name: 'Agentic: AI - Advanced', question: 'Do you need AI-powered case review and investigation — document Q&A, summarisation, translation, timeline generation, automated tagging and agentic workflows, with governance, security, audit logging and enterprise LLM support?', availabilityNote: 'Neo 3.0 · Local Deployment only · Requires Semantic Search + Advantage Silver', price: { light: 240000, core: 400000, rapid: 600000 } }
+    agentic_advanced: { name: 'Agentic AI - Advanced', question: 'Nuix Gen AI Framework (Connected Generative AI): (Includes Gen AI Services Framework.) Connect to LLMs (externally sourced, customer-selected generative large language models) for ad hoc, conversational investigation with autonomous tool selection, knowledge graph awareness, and source-linked answers.', availabilityNote: 'Neo 3.0 · Local Deployment only · Requires Semantic Search + Advantage Silver', price: { light: 240000, core: 400000, rapid: 600000 } }
   },
 
   use_case_modules: {
@@ -142,7 +142,7 @@
     },
     third_party: {
       abbyy: {
-        name: 'ABBYY OCR',
+        name: 'ABBYY OCR SERVER',
         description: 'Optical character recognition for scanned documents and image-based files.',
         pricing_model: 'abbyy_packages',
         packages: [
