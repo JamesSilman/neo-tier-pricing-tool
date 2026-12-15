@@ -2180,6 +2180,13 @@ function renderProductSuite() {
       description: 'Discover SaaS or Discover OP',
       icon: '◈',
       available: true
+    },
+    {
+      key: 'neosaas',
+      name: 'Neo SaaS',
+      description: 'Nuix Neo delivered as SaaS (TGA)',
+      icon: '☁',
+      available: true
     }
   ];
 
@@ -2195,7 +2202,7 @@ function renderProductSuite() {
       </div>`;
   }).join('');
 
-  const comingSoonMsg = state.productSuite && !['neo', 'discover'].includes(state.productSuite) ? `
+  const comingSoonMsg = state.productSuite && !['neo', 'discover', 'neosaas'].includes(state.productSuite) ? `
     <div style="background:#FEF3C7;border:1.5px solid #F59E0B;border-radius:10px;padding:20px 24px;display:flex;align-items:center;gap:16px;margin-top:8px">
       <span style="font-size:28px">🚧</span>
       <div>
@@ -2212,6 +2219,16 @@ function renderProductSuite() {
       <div class="suite-grid">${cards}</div>
       ${notice ? `<div style="background:#EFF6FF;border:1.5px solid #93C5FD;border-radius:10px;padding:12px 16px;margin-top:16px;font-size:13px;color:#1e40af;font-weight:600">${notice}</div>` : ''}
       ${comingSoonMsg}
+      ${state.productSuite === 'neosaas' ? `
+      <div style="background:#FEF3C7;border:1.5px solid #F59E0B;border-radius:10px;padding:18px 24px;margin-top:16px">
+        <div style="font-weight:700;color:#92400E;font-size:15px;margin-bottom:8px">Neo SaaS — read before proceeding</div>
+        <ul style="margin:0;padding-left:20px;color:#92400E;font-size:13px;line-height:1.7">
+          <li>Please engage with Nila before initiating any customer conversations regarding Neo SaaS.</li>
+          <li>Neo SaaS is currently in TGA, with a limited set of capabilities.</li>
+          <li>The initial Neo SaaS pricing model is interim and subject to change.</li>
+          <li>Neo SaaS does not currently have feature parity with Neo On-Premises.</li>
+        </ul>
+      </div>` : ''}
     </div>`;
 }
 
@@ -4535,6 +4552,7 @@ function renderPartnerMargins() {
 }
 
 function showStep(n, noScroll = false) {
+  if (isNeoSaaSBlocked() && n > 2) n = 2;
   state.currentStep = n;
   const renders = { 1: renderStep1, 2: renderProductSuite, 3: renderContractStructure, 4: renderPricingModel, 5: renderStepE, 6: renderValueWin, 7: renderStep2, 9: renderStep3, 10: renderVisualisation, 11: renderDiscover, 12: renderStep5, 13: renderStepAdvantage, 14: renderNonProd, 15: renderPartnerMargins, 16: renderStep7 };
   $('step-content').innerHTML = renders[n]();
@@ -4560,6 +4578,9 @@ function showStep(n, noScroll = false) {
 // or Advantage/Implementation steps — those are skipped, and the Neo state is cleared.
 // Add-on modules that don't work with Discover — hidden (and cleared) on a Discover quote
 const DISCOVER_HIDDEN_MODULES = ['automated_relativity', 'legal_hold'];
+
+// Neo SaaS is TGA-only: selecting it blocks all progress past the suite step.
+function isNeoSaaSBlocked() { return state.productSuite === 'neosaas'; }
 
 function isDiscoverSuite() {
   return state.productSuite === 'discover';
@@ -4622,6 +4643,7 @@ function renderStepE() {
 
 function nextStep() {
   saveCurrentStep();
+  if (isNeoSaaSBlocked() && state.currentStep >= 2) return;
   if (!validateStep()) return;
   if (state.currentStep < 16) {
     const next = stepAfter(state.currentStep);
@@ -4846,7 +4868,7 @@ function updateProgress() {
     const items = g.steps.map(n => {
       const done   = n < state.currentStep && n < state.maxStep;
       const active = n === state.currentStep;
-      const locked = n > state.maxStep;
+      const locked = n > state.maxStep || (isNeoSaaSBlocked() && n > 2);
       const cls       = done ? 'sn-done' : active ? 'sn-active' : locked ? 'sn-future sn-locked' : 'sn-future';
       const tickIcon  = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       const lockIcon  = `<svg width="11" height="11" viewBox="0 0 11 11" fill="none"><rect x="2" y="5" width="7" height="5.5" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 5V3.5a2 2 0 0 1 4 0V5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
@@ -4867,13 +4889,13 @@ function updateProgress() {
 
 function jumpToStep(n) {
   if (n === state.currentStep) return;
-  if (n > state.maxStep) return;
+  if (n > state.maxStep || (isNeoSaaSBlocked() && n > 2)) return;
   saveCurrentStep();
   showStep(n);
 }
 
 function updateNavButtons() {
-  const isPricingComingSoon = false;
+  const isPricingComingSoon = isNeoSaaSBlocked() && state.currentStep === 2;
   $('btn-prev').style.visibility = state.currentStep > 1 ? '' : 'hidden';
   $('btn-next').style.display = (state.currentStep === 16 || isPricingComingSoon) ? 'none' : '';
   const lastSetupStep = [5, 4, 3].find(n => !isStepSkipped(n));
@@ -4999,7 +5021,7 @@ function bindStepEvents() {
       if (state.productSuite === 'discover') enterDiscoverSuite();
       // The suite chosen here wins over a deal type from Step A that belongs to the other suite
       if (state.productSuite === 'neo' && isDiscoverDealType()) state.customer.dealType = '';
-      if (state.customer.dealType !== prevDeal && prevDeal) suiteNotice = `The deal type "${prevDeal}" doesn't apply to ${state.productSuite === 'neo' ? 'Nuix Neo' : 'Nuix Discover'}, so it has been cleared. Choose a new deal type on Step A.`;
+      if (state.customer.dealType !== prevDeal && prevDeal) suiteNotice = `The deal type "${prevDeal}" doesn't apply to ${state.productSuite === 'neo' ? 'Nuix Neo' : state.productSuite === 'neosaas' ? 'Neo SaaS' : 'Nuix Discover'}, so it has been cleared. Choose a new deal type on Step A.`;
       showStep(state.currentStep, true);
     });
   });
