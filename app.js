@@ -2220,14 +2220,21 @@ function renderProductSuite() {
       ${notice ? `<div style="background:#EFF6FF;border:1.5px solid #93C5FD;border-radius:10px;padding:12px 16px;margin-top:16px;font-size:13px;color:#1e40af;font-weight:600">${notice}</div>` : ''}
       ${comingSoonMsg}
       ${state.productSuite === 'neosaas' ? `
-      <div style="background:#FEF3C7;border:1.5px solid #F59E0B;border-radius:10px;padding:18px 24px;margin-top:16px">
-        <div style="font-weight:700;color:#92400E;font-size:15px;margin-bottom:8px">Neo SaaS — read before proceeding</div>
-        <ul style="margin:0;padding-left:20px;color:#92400E;font-size:13px;line-height:1.7">
-          <li>Please engage with Nila before initiating any customer conversations regarding Neo SaaS.</li>
-          <li>Neo SaaS is currently in TGA, with a limited set of capabilities.</li>
-          <li>The initial Neo SaaS pricing model is interim and subject to change.</li>
-          <li>Neo SaaS does not currently have feature parity with Neo On-Premises.</li>
+      <div style="background:#EEF0FF;border:1px solid #C7CCF5;border-left:5px solid #3B1FC8;border-radius:12px;padding:24px 28px;margin-top:20px;color:#1F1B4D;font-size:14px;line-height:1.6">
+        <div style="font-size:18px;font-weight:700;color:#1E1659;margin-bottom:10px">Selling Nuix Neo SaaS</div>
+        <p style="margin:0 0 16px">We're actively looking for early adopter customers for Nuix Neo SaaS. It's Neo, hosted and run by Nuix, so the customer skips the hardware, set-up and upgrades.</p>
+        <div style="font-weight:700;color:#1E1659;margin-bottom:6px">Good fit if the customer:</div>
+        <ul style="margin:0 0 16px;padding-left:22px">
+          <li>wants to get started quickly, or has limited IT resources</li>
+          <li>is due a hardware refresh, or is moving off Binary</li>
+          <li>works mainly within today's SaaS capabilities (<a href="mailto:nilakshi.jayasundara@nuix.com" style="color:#3B1FC8;font-weight:600">Nila</a> can confirm)</li>
         </ul>
+        <div style="font-weight:700;color:#1E1659;margin-bottom:6px">Before you quote:</div>
+        <ul style="margin:0 0 16px;padding-left:22px">
+          <li>Talk to <a href="mailto:nilakshi.jayasundara@nuix.com" style="color:#3B1FC8;font-weight:600">Nila</a> to check fit and scope. She'll help you shape the deal.</li>
+          <li>Pricing is interim while we're in early access. Use this tool for a guide price; final terms are agreed with <a href="mailto:nilakshi.jayasundara@nuix.com" style="color:#3B1FC8;font-weight:600">Nila</a>.</li>
+        </ul>
+        <a href="https://nuix0-my.sharepoint.com/:w:/g/personal/nilakshi_jayasundara_nuix_com/IQCspNMmEhySSYENCUoPRNTiAcJPkVypEKaWoffL_OXrILE?e=e0m8eg" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#3B1FC8;text-decoration:none">Nuix Neo SaaS customer identification guide →</a>
       </div>` : ''}
     </div>`;
 }
